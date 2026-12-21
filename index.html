@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мой мини-апп</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: var(--tg-theme-bg-color, #fff);
+      color: var(--tg-theme-text-color, #000);
+      padding: 20px;
+    }
+    button {
+      background: var(--tg-theme-button-color, #2481cc);
+      color: var(--tg-theme-button-text-color, #fff);
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h2 id="greeting">Привет!</h2>
+  <button id="btn">Закрыть</button>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();  // сообщаем Telegram, что приложение готово
+    tg.expand(); // разворачиваем на всю высоту
+
+    const user = tg.initDataUnsafe?.user;
+    if (user) {
+      document.getElementById("greeting").textContent = `Привет, ${user.first_name}!`;
+    }
+
+    document.getElementById("btn").addEventListener("click", () => {
+      tg.close();
+    });
+  </script>
+</body>
+</html>
